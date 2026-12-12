@@ -3,7 +3,16 @@
    Tokens · Reset · Nav · Footer · Utilities
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,600;0,700;1,400;1,600&display=swap');
+/* Polices hébergées sur le site (aucun appel à Google Fonts) — licence SIL OFL. */
+@font-face { font-family:'DM Serif Display'; font-style:normal; font-weight:400; font-display:swap; src:url(../fonts/dm-serif-display.woff2) format('woff2'); }
+@font-face { font-family:'DM Serif Display'; font-style:italic; font-weight:400; font-display:swap; src:url(../fonts/dm-serif-display-italic.woff2) format('woff2'); }
+@font-face { font-family:'Caveat'; font-style:normal; font-weight:400 700; font-display:swap; src:url(../fonts/caveat.woff2) format('woff2'); }
+@font-face { font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:200 800; font-display:swap; src:url(../fonts/plus-jakarta-sans.woff2) format('woff2'); }
+@font-face { font-family:'Crimson Text'; font-style:normal; font-weight:600; font-display:swap; src:url(../fonts/crimson-text-600.woff2) format('woff2'); }
+@font-face { font-family:'Crimson Text'; font-style:normal; font-weight:700; font-display:swap; src:url(../fonts/crimson-text-700.woff2) format('woff2'); }
+@font-face { font-family:'Crimson Text'; font-style:italic; font-weight:600; font-display:swap; src:url(../fonts/crimson-text-600-italic.woff2) format('woff2'); }
+@font-face { font-family:'Crimson Text'; font-style:italic; font-weight:700; font-display:swap; src:url(../fonts/crimson-text-700-italic.woff2) format('woff2'); }
+
 
 /* ─── TOKENS ──────────────────────────────── */
 /* Palette « solarpunk » : on garde le bleu canard et l'ambre du logo,
