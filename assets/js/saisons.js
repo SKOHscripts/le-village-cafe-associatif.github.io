@@ -43,17 +43,17 @@
 
   const SEASONS = ['hiver', 'printemps', 'ete', 'automne'];
 
-  const LABELS = {
-    hiver:       { fr: 'L’hiver au Village',            en: 'Winter at Le Village' },
-    printemps:   { fr: 'Le printemps au Village',            en: 'Spring at Le Village' },
-    ete:         { fr: 'L’été au Village',              en: 'Summer at Le Village' },
-    automne:     { fr: 'L’automne au Village',          en: 'Autumn at Le Village' },
-    lumieres:    { fr: 'Fête des Lumières · Lyon s’illumine', en: 'Festival of Lights · Lyon is glowing' },
-    noel:        { fr: 'Belles fêtes de fin d’année',   en: 'Happy holidays' },
-    'nouvel-an': { fr: 'Bonne année au Village !',      en: 'Happy New Year from Le Village!' },
-    terre:       { fr: 'Jour de la Terre',                   en: 'Earth Day' },
-    musique:     { fr: 'Fête de la musique',                 en: 'Fête de la Musique' },
-  };
+  const LABELS = new Map([
+    ['hiver', { fr: 'L’hiver au Village',            en: 'Winter at Le Village' }],
+    ['printemps', { fr: 'Le printemps au Village',            en: 'Spring at Le Village' }],
+    ['ete', { fr: 'L’été au Village',              en: 'Summer at Le Village' }],
+    ['automne', { fr: 'L’automne au Village',          en: 'Autumn at Le Village' }],
+    ['lumieres', { fr: 'Fête des Lumières · Lyon s’illumine', en: 'Festival of Lights · Lyon is glowing' }],
+    ['noel', { fr: 'Belles fêtes de fin d’année',   en: 'Happy holidays' }],
+    ['nouvel-an', { fr: 'Bonne année au Village !',      en: 'Happy New Year from Le Village!' }],
+    ['terre', { fr: 'Jour de la Terre',                   en: 'Earth Day' }],
+    ['musique', { fr: 'Fête de la musique',                 en: 'Fête de la Musique' }],
+  ]);
 
   const PAUSE_KEY = 'village-season-anim';
 
@@ -81,7 +81,7 @@
   function pickAmbiance() {
     try {
       const forced = new URLSearchParams(window.location.search).get('saison');
-      if (forced && LABELS[forced]) return forced;
+      if (forced && LABELS.has(forced)) return forced;
     } catch (_) {}
     const now = new Date();
     return momentOf(now) || seasonOf(now);
@@ -98,44 +98,41 @@
     return window.i18n && window.i18n.locale === 'en' ? 'en' : 'fr';
   }
 
-  // ── Décor SVG des en-têtes ───────────────────────────────────
-  const ORNAMENTS = {
-    snow: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><g id="b"><path d="M50 8v84"/><path d="M50 22l-9-9M50 22l9-9M50 78l-9 9M50 78l9 9"/></g><use href="#b" transform="rotate(60 50 50)"/><use href="#b" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="6"/></svg>',
-    flower: '<svg viewBox="0 0 100 100" fill="currentColor"><g opacity=".85"><ellipse cx="50" cy="26" rx="13" ry="20"/><ellipse cx="50" cy="26" rx="13" ry="20" transform="rotate(72 50 50)"/><ellipse cx="50" cy="26" rx="13" ry="20" transform="rotate(144 50 50)"/><ellipse cx="50" cy="26" rx="13" ry="20" transform="rotate(216 50 50)"/><ellipse cx="50" cy="26" rx="13" ry="20" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="10" fill="#F4B63F"/></svg>',
-    sun: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="50" cy="50" r="18" fill="currentColor" fill-opacity=".35"/><path d="M50 10v12M50 78v12M10 50h12M78 50h12M21.7 21.7l8.5 8.5M69.8 69.8l8.5 8.5M21.7 78.3l8.5-8.5M69.8 30.2l8.5-8.5"/></svg>',
-    leaf: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 82C14 48 36 18 84 14c2 44-24 70-64 68z" fill="currentColor" fill-opacity=".3"/><path d="M20 82L66 34M38 64h18M48 52l2-14"/></svg>',
-    lantern: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 44h40l-4 44H34z" fill="currentColor" fill-opacity=".18"/><path d="M50 50c-7 8-7 16 0 22 7-6 7-14 0-22z" fill="currentColor"/><circle cx="50" cy="62" r="26" stroke-opacity=".25"/><path d="M50 14v8M36 22l4 6M64 22l-4 6"/></svg>',
-    star: '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 8l7 30 30 4-26 14 8 30-19-20-19 20 8-30-26-14 30-4z" fill-opacity=".8"/><circle cx="84" cy="18" r="4"/><circle cx="16" cy="80" r="3"/><circle cx="86" cy="78" r="2.5"/></svg>',
-    note: '<svg viewBox="0 0 100 100" fill="currentColor"><path d="M38 20l44-10v52a12 10 0 1 1-6-9V26L44 33v37a12 10 0 1 1-6-9z" fill-opacity=".85"/></svg>',
-    sprout: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="56" r="34" stroke-opacity=".35"/><path d="M50 90V52"/><path d="M50 60c-4-14-16-22-30-20 0 14 12 22 30 20z" fill="currentColor" fill-opacity=".35"/><path d="M50 52c2-16 14-26 32-26 0 18-14 28-32 26z" fill="currentColor" fill-opacity=".35"/></svg>',
-  };
+  function localized(txt) {
+    return locale() === 'en' ? txt.en : txt.fr;
+  }
 
-  const ORNAMENT_FOR = {
-    hiver: 'snow', noel: 'snow', printemps: 'flower', ete: 'sun', automne: 'leaf',
-    lumieres: 'lantern', 'nouvel-an': 'star', musique: 'note', terre: 'sprout',
-  };
-
+  // ── Décor des en-têtes ───────────────────────────────────────
+  // Le dessin (flocon, fleur, soleil…) vient de village-shared.css,
+  // selon html[data-season] : le script ne pose qu'un conteneur.
   function addOrnaments() {
     document.querySelectorAll('.page-hd').forEach(hd => {
       if (hd.querySelector('.season-ornament')) return;
       const el = document.createElement('span');
       el.className = 'season-ornament';
       el.setAttribute('aria-hidden', 'true');
-      el.innerHTML = ORNAMENTS[ORNAMENT_FOR[ambiance]] || ORNAMENTS.sun;
-      // L'identifiant interne du flocon doit rester unique dans la page.
-      el.innerHTML = el.innerHTML.replace(/id="b"/g, 'id="season-b"').replace(/href="#b"/g, 'href="#season-b"');
       hd.prepend(el);
     });
   }
 
   // ── Particules ───────────────────────────────────────────────
-  const rand = (a, b) => a + Math.random() * (b - a);
-  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const randomPool = new Uint32Array(256);
+  let randomIndex = randomPool.length;
+  function random() {
+    if (randomIndex >= randomPool.length) {
+      window.crypto.getRandomValues(randomPool);
+      randomIndex = 0;
+    }
+    randomIndex += 1;
+    return randomPool[randomIndex - 1] / 4294967296;
+  }
+  function rand(a, b) { return a + random() * (b - a); }
+  function pick(arr) { return arr[Math.floor(random() * arr.length)]; }
 
   // Halo lumineux pré-dessiné : plus rapide que shadowBlur à chaque image.
-  const glowCache = {};
+  const glowCache = new Map();
   function glowSprite(color) {
-    if (glowCache[color]) return glowCache[color];
+    if (glowCache.has(color)) return glowCache.get(color);
     const c = document.createElement('canvas');
     c.width = c.height = 64;
     const g = c.getContext('2d');
@@ -145,7 +142,8 @@
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grad;
     g.fillRect(0, 0, 64, 64);
-    return (glowCache[color] = c);
+    glowCache.set(color, c);
+    return c;
   }
 
   function leafPath(ctx, s) {
@@ -282,17 +280,17 @@
   };
 
   // Mélange de particules par ambiance : [type, part du total]
-  const LAYERS = {
-    hiver:       [['snow', 1]],
-    noel:        [['snow', 0.8], ['sparkle', 0.2]],
-    printemps:   [['petals', 0.85], ['greenleaves', 0.15]],
-    ete:         [['fireflies', 1]],
-    automne:     [['leaves', 1]],
-    lumieres:    [['lanterns', 0.85], ['sparkle', 0.15]],
-    'nouvel-an': [['confetti', 0.8], ['sparkle', 0.2]],
-    musique:     [['notes', 0.55], ['fireflies', 0.45]],
-    terre:       [['seeds', 0.65], ['greenleaves', 0.35]],
-  };
+  const LAYERS = new Map([
+    ['hiver', [[TYPES.snow, 1]]],
+    ['noel', [[TYPES.snow, 0.8], [TYPES.sparkle, 0.2]]],
+    ['printemps', [[TYPES.petals, 0.85], [TYPES.greenleaves, 0.15]]],
+    ['ete', [[TYPES.fireflies, 1]]],
+    ['automne', [[TYPES.leaves, 1]]],
+    ['lumieres', [[TYPES.lanterns, 0.85], [TYPES.sparkle, 0.15]]],
+    ['nouvel-an', [[TYPES.confetti, 0.8], [TYPES.sparkle, 0.2]]],
+    ['musique', [[TYPES.notes, 0.55], [TYPES.fireflies, 0.45]]],
+    ['terre', [[TYPES.seeds, 0.65], [TYPES.greenleaves, 0.35]]],
+  ]);
 
   function createScene(host) {
     const canvas = document.createElement('canvas');
@@ -310,11 +308,11 @@
     function populate() {
       const total = Math.round(Math.max(18, Math.min(70, (w * h) / 18000)));
       particles = [];
-      (LAYERS[ambiance] || LAYERS.hiver).forEach(([type, share]) => {
+      (LAYERS.get(ambiance) || LAYERS.get('hiver')).forEach(([type, share]) => {
         const n = Math.max(1, Math.round(total * share));
         for (let i = 0; i < n; i++) {
           const p = { type };
-          TYPES[type].init(p, w, h, true);
+          type.init(p, w, h, true);
           particles.push(p);
         }
       });
@@ -337,7 +335,7 @@
       t += dt;
       ctx.clearRect(0, 0, w, h);
       for (const p of particles) {
-        const T = TYPES[p.type];
+        const T = p.type;
         if (!T.step(p, dt, t, w, h)) T.init(p, w, h, false);
         T.draw(ctx, p, t);
       }
@@ -393,7 +391,7 @@
   function addChip(host) {
     const body = host.querySelector('.hero-body');
     if (!body || body.querySelector('.season-chip')) return;
-    const label = LABELS[ambiance];
+    const label = LABELS.get(ambiance);
     const chip = document.createElement('p');
     chip.className = 'hero-chip season-chip fin fin-1';
     const dot = document.createElement('span');
@@ -402,7 +400,7 @@
     const text = document.createElement('span');
     text.dataset.fr = label.fr;
     text.dataset.en = label.en;
-    text.textContent = label[locale()];
+    text.textContent = localized(label);
     chip.append(dot, text);
     body.prepend(chip);
   }
@@ -411,8 +409,27 @@
     pause: { fr: 'Mettre en pause l’animation de saison', en: 'Pause the seasonal animation' },
     play:  { fr: 'Relancer l’animation de saison',        en: 'Play the seasonal animation' },
   };
-  const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
-  const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const ICON_PAUSE = [
+    ['rect', { x: '6', y: '5', width: '4', height: '14', rx: '1.2' }],
+    ['rect', { x: '14', y: '5', width: '4', height: '14', rx: '1.2' }],
+  ];
+  const ICON_PLAY = [
+    ['path', { d: 'M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z' }],
+  ];
+
+  function buildIcon(shapes) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    svg.setAttribute('aria-hidden', 'true');
+    shapes.forEach(([tag, attrs]) => {
+      const node = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([name, value]) => { node.setAttribute(name, value); });
+      svg.appendChild(node);
+    });
+    return svg;
+  }
 
   function addToggle(host, scene) {
     const btn = document.createElement('button');
@@ -421,13 +438,13 @@
 
     function render(paused) {
       const txt = paused ? TOGGLE_TEXT.play : TOGGLE_TEXT.pause;
-      btn.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
+      btn.replaceChildren(buildIcon(paused ? ICON_PLAY : ICON_PAUSE));
       btn.dataset.frAriaLabel = txt.fr;
       btn.dataset.enAriaLabel = txt.en;
       btn.dataset.frTitle = txt.fr;
       btn.dataset.enTitle = txt.en;
-      btn.setAttribute('aria-label', txt[locale()]);
-      btn.setAttribute('title', txt[locale()]);
+      btn.setAttribute('aria-label', localized(txt));
+      btn.setAttribute('title', localized(txt));
       btn.setAttribute('aria-pressed', String(paused));
     }
 

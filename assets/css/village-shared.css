@@ -807,11 +807,30 @@ html[data-season="terre"]     { --season-a:#1B4A3A; --season-b:#256A86; --season
 .season-toggle:focus-visible { outline:2px solid var(--sun); outline-offset:3px; }
 .season-toggle svg { width:16px; height:16px; }
 
-/* Décor de saison dans l'en-tête des pages intérieures */
-.season-ornament { position:absolute; z-index:0; pointer-events:none; color:var(--season-accent); opacity:.5;
-  right:max(var(--pad), calc((100% - var(--max-w)) / 2 + var(--pad))); bottom:4.25rem; width:clamp(84px, 13vw, 150px);
+/* Décor de saison dans l'en-tête des pages intérieures : un masque SVG
+   par ambiance, teinté avec la couleur d'accent. */
+.season-ornament { position:absolute; z-index:0; pointer-events:none; background:var(--season-accent); opacity:.5;
+  right:max(var(--pad), calc((100% - var(--max-w)) / 2 + var(--pad))); bottom:4.25rem; width:clamp(84px, 13vw, 150px); aspect-ratio:1;
+  -webkit-mask:var(--ornament) center/contain no-repeat; mask:var(--ornament) center/contain no-repeat;
   transform-origin:50% 100%; animation:ornamentSway 7s ease-in-out infinite; }
-.season-ornament svg { display:block; width:100%; height:auto; overflow:visible; }
+.season-ornament { --ornament: var(--ornament-sun); }
+:root { --ornament-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cg id='b'%3E%3Cpath d='M50 8v84M50 22l-9-9M50 22l9-9M50 78l-9 9M50 78l9 9'/%3E%3C/g%3E%3Cuse href='%23b' transform='rotate%2860 50 50%29'/%3E%3Cuse href='%23b' transform='rotate%28120 50 50%29'/%3E%3Ccircle cx='50' cy='50' r='6'/%3E%3C/svg%3E"); }
+:root { --ornament-flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23000'%3E%3Cg fill-opacity='.8'%3E%3Cellipse cx='50' cy='26' rx='13' ry='20'/%3E%3Cellipse cx='50' cy='26' rx='13' ry='20' transform='rotate%2872 50 50%29'/%3E%3Cellipse cx='50' cy='26' rx='13' ry='20' transform='rotate%28144 50 50%29'/%3E%3Cellipse cx='50' cy='26' rx='13' ry='20' transform='rotate%28216 50 50%29'/%3E%3Cellipse cx='50' cy='26' rx='13' ry='20' transform='rotate%28288 50 50%29'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='9'/%3E%3C/svg%3E"); }
+:root { --ornament-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round'%3E%3Ccircle cx='50' cy='50' r='18' fill='%23000' fill-opacity='.35'/%3E%3Cpath d='M50 10v12M50 78v12M10 50h12M78 50h12M21.7 21.7l8.5 8.5M69.8 69.8l8.5 8.5M21.7 78.3l8.5-8.5M69.8 30.2l8.5-8.5'/%3E%3C/svg%3E"); }
+:root { --ornament-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 82C14 48 36 18 84 14c2 44-24 70-64 68z' fill='%23000' fill-opacity='.3'/%3E%3Cpath d='M20 82L66 34M38 64h18M48 52l2-14'/%3E%3C/svg%3E"); }
+:root { --ornament-lantern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 44h40l-4 44H34z' fill='%23000' fill-opacity='.18'/%3E%3Cpath d='M50 50c-7 8-7 16 0 22 7-6 7-14 0-22z' fill='%23000'/%3E%3Ccircle cx='50' cy='62' r='26' stroke-opacity='.25'/%3E%3Cpath d='M50 14v8M36 22l4 6M64 22l-4 6'/%3E%3C/svg%3E"); }
+:root { --ornament-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23000'%3E%3Cpath d='M50 8l7 30 30 4-26 14 8 30-19-20-19 20 8-30-26-14 30-4z' fill-opacity='.8'/%3E%3Ccircle cx='84' cy='18' r='4'/%3E%3Ccircle cx='16' cy='80' r='3'/%3E%3Ccircle cx='86' cy='78' r='2.5'/%3E%3C/svg%3E"); }
+:root { --ornament-note: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23000'%3E%3Cpath d='M38 20l44-10v52a12 10 0 1 1-6-9V26L44 33v37a12 10 0 1 1-6-9z' fill-opacity='.85'/%3E%3C/svg%3E"); }
+:root { --ornament-sprout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='50' cy='56' r='34' stroke-opacity='.35'/%3E%3Cpath d='M50 90V52'/%3E%3Cpath d='M50 60c-4-14-16-22-30-20 0 14 12 22 30 20z' fill='%23000' fill-opacity='.35'/%3E%3Cpath d='M50 52c2-16 14-26 32-26 0 18-14 28-32 26z' fill='%23000' fill-opacity='.35'/%3E%3C/svg%3E"); }
+html[data-season="hiver"] .season-ornament { --ornament: var(--ornament-snow); }
+html[data-season="noel"] .season-ornament { --ornament: var(--ornament-snow); }
+html[data-season="printemps"] .season-ornament { --ornament: var(--ornament-flower); }
+html[data-season="ete"] .season-ornament { --ornament: var(--ornament-sun); }
+html[data-season="automne"] .season-ornament { --ornament: var(--ornament-leaf); }
+html[data-season="lumieres"] .season-ornament { --ornament: var(--ornament-lantern); }
+html[data-season="nouvel-an"] .season-ornament { --ornament: var(--ornament-star); }
+html[data-season="musique"] .season-ornament { --ornament: var(--ornament-note); }
+html[data-season="terre"] .season-ornament { --ornament: var(--ornament-sprout); }
 html[data-season="hiver"] .season-ornament,
 html[data-season="noel"] .season-ornament,
 html[data-season="ete"] .season-ornament { transform-origin:50% 50%; animation:ornamentSpin 40s linear infinite; }
