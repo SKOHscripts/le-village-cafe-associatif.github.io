@@ -781,3 +781,41 @@ body.has-notif-modal {
   }
 }
 
+/* ─── SAISONS (voir assets/js/saisons.js) ───────────────────
+   Chaque ambiance règle le ciel des en-têtes (dégradé a → b),
+   le halo du soleil et la couleur d'accent du décor. */
+html[data-season="hiver"]     { --season-a:#11324A; --season-b:#1D5B66; --season-glow:rgba(205,232,245,.34); --season-accent:#DDF1F7; }
+html[data-season="printemps"] { --season-a:#1B4A3A; --season-b:#3E7A4C; --season-glow:rgba(255,196,214,.36); --season-accent:#F7B8C8; }
+html[data-season="ete"]       { --season-a:#0E4C52; --season-b:#2C7756; --season-glow:rgba(255,204,84,.46);  --season-accent:#F4B63F; }
+html[data-season="automne"]   { --season-a:#3A2E1E; --season-b:#6E4322; --season-glow:rgba(232,146,62,.42);  --season-accent:#E8A04A; }
+html[data-season="lumieres"]  { --season-a:#17153A; --season-b:#3A2858; --season-glow:rgba(255,190,96,.5);   --season-accent:#FFC86B; }
+html[data-season="noel"]      { --season-a:#10342C; --season-b:#285A40; --season-glow:rgba(255,214,140,.38); --season-accent:#FFE7A3; }
+html[data-season="nouvel-an"] { --season-a:#141B3A; --season-b:#2A2E68; --season-glow:rgba(244,210,122,.46); --season-accent:#F4D27A; }
+html[data-season="musique"]   { --season-a:#0E4C52; --season-b:#4E3676; --season-glow:rgba(255,206,90,.46);  --season-accent:#FFD36B; }
+html[data-season="terre"]     { --season-a:#1B4A3A; --season-b:#256A86; --season-glow:rgba(166,217,138,.42); --season-accent:#A6D98A; }
+
+/* Particules du bandeau d'accueil */
+.season-canvas { position:absolute; inset:0; z-index:0; pointer-events:none; transition:opacity .5s ease; }
+.season-canvas.is-paused { opacity:0; }
+
+/* Bouton pause, discret, en bas à droite du bandeau */
+.season-toggle { position:absolute; z-index:3; right:var(--pad); top:calc(70px + 1rem); width:38px; height:38px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; padding:0; color:var(--white);
+  background:rgba(20,48,44,.45); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  transition:background .2s, transform .2s; }
+.season-toggle:hover { background:rgba(20,48,44,.7); transform:scale(1.06); }
+.season-toggle:focus-visible { outline:2px solid var(--sun); outline-offset:3px; }
+.season-toggle svg { width:16px; height:16px; }
+
+/* Décor de saison dans l'en-tête des pages intérieures */
+.season-ornament { position:absolute; z-index:0; pointer-events:none; color:var(--season-accent); opacity:.5;
+  right:max(var(--pad), calc((100% - var(--max-w)) / 2 + var(--pad))); bottom:4.25rem; width:clamp(84px, 13vw, 150px);
+  transform-origin:50% 100%; animation:ornamentSway 7s ease-in-out infinite; }
+.season-ornament svg { display:block; width:100%; height:auto; overflow:visible; }
+html[data-season="hiver"] .season-ornament,
+html[data-season="noel"] .season-ornament,
+html[data-season="ete"] .season-ornament { transform-origin:50% 50%; animation:ornamentSpin 40s linear infinite; }
+@keyframes ornamentSway { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg); } }
+@keyframes ornamentSpin { to { transform:rotate(360deg); } }
+@media (max-width:640px) { .season-ornament { opacity:.28; bottom:auto; top:5.25rem; } }
+@media (prefers-reduced-motion:reduce) { .season-ornament { animation:none; } .season-canvas { transition:none; } }
