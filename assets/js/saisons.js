@@ -306,7 +306,8 @@
     let visible = true, paused = false;
 
     function populate() {
-      const total = Math.round(Math.max(18, Math.min(70, (w * h) / 18000)));
+      // Densité : environ une particule pour 7 000 px², entre 50 et 160.
+      const total = Math.round(Math.max(50, Math.min(160, (w * h) / 7000)));
       particles = [];
       (LAYERS.get(ambiance) || LAYERS.get('hiver')).forEach(([type, share]) => {
         const n = Math.max(1, Math.round(total * share));

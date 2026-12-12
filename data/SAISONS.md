@@ -42,13 +42,13 @@ En haut de `assets/js/saisons.js`, le tableau `MOMENTS` liste les dates
 Les dates de la Fête des Lumières bougent un peu d'une année à l'autre : pensez
 à les vérifier chaque automne.
 
-Pour un nouveau moment, il faut aussi lui donner un texte (`LABELS`), un décor
-(`ORNAMENT_FOR`), des particules (`LAYERS`) et des couleurs dans
+Pour un nouveau moment, il faut aussi lui donner un texte (`LABELS`) et des
+particules (`LAYERS`) dans le script, puis des couleurs et un décor dans
 `assets/css/village-shared.css` (bloc « SAISONS »).
 
 ## Prévisualiser
 
 Ajoutez `?saison=…` à l'adresse d'une page, par exemple :
 
-- https://cafe-levillage.org/?saison=automne
-- https://cafe-levillage.org/agenda.html?saison=lumieres
+- <https://cafe-levillage.org/?saison=automne>
+- <https://cafe-levillage.org/agenda.html?saison=lumieres>

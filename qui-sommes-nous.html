@@ -11,11 +11,11 @@
   <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
   <link rel="stylesheet" href="assets/css/village-shared.css">
   <style>
-    .prose-card { background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:2rem; box-shadow:var(--shadow-sm); border-left:4px solid var(--teal); }
-    .prose-card.amber { border-left-color:var(--amber); }
+    .prose-card { background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:2rem; box-shadow:var(--shadow-sm); }
     .prose-card p { font-size:.975rem; line-height:1.8; color:var(--text); margin-bottom:.85rem; }
     .prose-card p:last-child { margin-bottom:0; }
     .prose-card strong { color:var(--dark); }
+    .band-dark .prose-card strong { color:var(--white); }
 
     .values-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
     .vcard { background:var(--white); border:1px solid var(--border); border-radius:var(--r-lg); padding:1.5rem 1.25rem; box-shadow:var(--shadow-sm); text-align:center; transition:box-shadow .2s, transform .2s; }
@@ -126,7 +126,7 @@
       <div class="container">
         <p class="s-label reveal" data-fr="Comment ça se passe ?" data-en="What's it like?">Comment ça se passe ?</p>
         <h2 class="s-title reveal" style="margin-bottom:1.5rem;" data-fr="Le Village, c'est comment ?" data-en="What is Le Village like?">Le Village, c'est comment ?</h2>
-        <div class="prose-card amber reveal" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);border-left-color:var(--amber);">
+        <div class="prose-card reveal" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);">
           <p style="color:rgba(255,255,255,.75);"
              data-fr-rich="<strong style='color:white'>Le mercredi de 14h30 à 19h</strong>, il accueille en début d'après-midi différents ateliers qui fonctionnent en groupe (tricot, crochet, ateliers manuels, jeux de carte ou autre), puis viennent l'heure du goûter et de l'apéritif (rencontres parents/enfants, passage à l'improviste, jeux de société...)"
              data-en-rich="<strong style='color:white'>Wednesday 14:30–19:00</strong>: various workshops (knitting, crochet, crafts, card games...), then snack time and aperitif hour (parent-child meet-ups, drop-ins, board games...).">
