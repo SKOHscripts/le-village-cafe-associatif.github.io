@@ -56,8 +56,6 @@
   --season-glow:   rgba(244,182,63,.32);
   --season-accent: #F4B63F;
 
-  /* Silhouette de collines, utilisée en masque pour les transitions. */
-  --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V48c110-22 230-34 360-28s230 32 350 32 240-36 370-40 240 12 360 26V80Z'/%3E%3C/svg%3E");
   --sprout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 22v-8.2C7.2 13.6 4 11 4 6.5V5h1.5c3 0 5.4 1.6 6.4 4.1C12.8 5.6 15.6 3 19.5 3H21v1.5c0 4.7-3.3 7.9-8 8.3V22z'/%3E%3C/svg%3E");
 
   --max-w: 1100px;
@@ -136,7 +134,7 @@ button { font-family: inherit; cursor: pointer; }
 .nav-drawer a:hover { background:var(--leaf-light); color:var(--moss); }
 
 /* ─── PAGE HEADER (inner pages) ──────────── */
-.page-hd { position:relative; overflow:hidden; isolation:isolate; padding:7rem 0 5.5rem; color:var(--white);
+.page-hd { position:relative; overflow:hidden; isolation:isolate; padding:7rem 0 4rem; color:var(--white);
   background:
     radial-gradient(circle at 82% 8%, var(--season-glow) 0, transparent 38%),
     linear-gradient(160deg, var(--season-a) 0%, var(--season-b) 100%);
@@ -145,11 +143,6 @@ button { font-family: inherit; cursor: pointer; }
 .page-hd::before { content:''; position:absolute; z-index:-1; right:-90px; top:-90px; width:340px; height:340px; border-radius:50%;
   background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.07) 0 6deg, transparent 6deg 18deg);
   -webkit-mask:radial-gradient(circle, transparent 0 38%, #000 39% 70%, transparent 71%); mask:radial-gradient(circle, transparent 0 38%, #000 39% 70%, transparent 71%); }
-/* Collines qui rejoignent le fond papier */
-.page-hd::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:56px; background:var(--hd-hill, var(--cream));
-  -webkit-mask:var(--hills) center/100% 100% no-repeat; mask:var(--hills) center/100% 100% no-repeat; }
-.page-hd:has(+ main > .band-teal:first-child) { --hd-hill: var(--teal); }
-.page-hd:has(+ main > .band-dark:first-child) { --hd-hill: var(--dark); }
 .page-hd-inner { position:relative; max-width:var(--max-w); margin:0 auto; padding:0 var(--pad); }
 .page-hd-label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--sun); margin-bottom:.75rem; display:block; }
 .page-hd-title { font-family:'Crimson Text', Georgia, serif; font-size:clamp(2.8rem,7vw,4.5rem); color:var(--white); line-height:1.05; margin-bottom:.75rem; font-weight:600; }

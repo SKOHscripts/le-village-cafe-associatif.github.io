@@ -31,14 +31,16 @@
 (function () {
 
   // ── Moments de l'année (mois 1-12, jour) ─────────────────────
-  // Les dates de la Fête des Lumières changent un peu chaque année :
-  // vérifier sur fetedeslumieres.lyon.fr et ajuster si besoin.
+  // Chaque moment dure une à trois semaines autour de la date de la fête,
+  // pour que les visiteurs aient le temps de le voir.
+  // Les dates de la Fête des Lumières changent un peu chaque année
+  // (vers le 8 décembre) : vérifier sur fetedeslumieres.lyon.fr.
   const MOMENTS = [
-    { id: 'nouvel-an', from: [12, 31], to: [1, 2] },
-    { id: 'lumieres',  from: [12, 5],  to: [12, 8] },
-    { id: 'noel',      from: [12, 18], to: [12, 30] },
-    { id: 'terre',     from: [4, 22],  to: [4, 22] },
-    { id: 'musique',   from: [6, 21],  to: [6, 21] },
+    { id: 'nouvel-an', from: [12, 31], to: [1, 10] },
+    { id: 'lumieres',  from: [11, 28], to: [12, 10] },
+    { id: 'noel',      from: [12, 11], to: [12, 30] },
+    { id: 'terre',     from: [4, 12],  to: [4, 26] },
+    { id: 'musique',   from: [6, 10],  to: [6, 24] },
   ];
 
   const SEASONS = ['hiver', 'printemps', 'ete', 'automne'];
@@ -51,8 +53,8 @@
     ['lumieres', { fr: 'Fête des Lumières · Lyon s’illumine', en: 'Festival of Lights · Lyon is glowing' }],
     ['noel', { fr: 'Belles fêtes de fin d’année',   en: 'Happy holidays' }],
     ['nouvel-an', { fr: 'Bonne année au Village !',      en: 'Happy New Year from Le Village!' }],
-    ['terre', { fr: 'Jour de la Terre',                   en: 'Earth Day' }],
-    ['musique', { fr: 'Fête de la musique',                 en: 'Fête de la Musique' }],
+    ['terre', { fr: 'Jour de la Terre · 22 avril',       en: 'Earth Day · 22 April' }],
+    ['musique', { fr: 'Fête de la musique · 21 juin',      en: 'Fête de la Musique · 21 June' }],
   ]);
 
   const PAUSE_KEY = 'village-season-anim';

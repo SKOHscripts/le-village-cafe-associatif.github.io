@@ -22,13 +22,14 @@ reste mais rien ne bouge.
 | `printemps` | mars → mai | pétales de fleurs |
 | `ete` | juin → août | lucioles |
 | `automne` | septembre → novembre | feuilles qui tombent |
-| `lumieres` | 5 → 8 décembre | lumignons qui montent |
-| `noel` | 18 → 30 décembre | neige et étincelles |
-| `nouvel-an` | 31 décembre → 2 janvier | confettis |
-| `terre` | 22 avril (Jour de la Terre) | graines et feuilles |
-| `musique` | 21 juin (Fête de la musique) | notes de musique |
+| `lumieres` | 28 novembre → 10 décembre | lumignons qui montent |
+| `noel` | 11 → 30 décembre | neige et étincelles |
+| `nouvel-an` | 31 décembre → 10 janvier | confettis |
+| `terre` | 12 → 26 avril (Jour de la Terre le 22) | graines et feuilles |
+| `musique` | 10 → 24 juin (Fête de la musique le 21) | notes de musique |
 
-Les moments (`lumieres`, `noel`…) passent avant la saison.
+Les moments (`lumieres`, `noel`…) passent avant la saison. Ils durent une à
+trois semaines pour que les visiteurs aient le temps de les voir.
 
 ## Modifier une date ou ajouter un moment
 
@@ -36,7 +37,7 @@ En haut de `assets/js/saisons.js`, le tableau `MOMENTS` liste les dates
 (mois, jour) :
 
 ```js
-{ id: 'lumieres', from: [12, 5], to: [12, 8] },
+{ id: 'lumieres',  from: [11, 28], to: [12, 10] },
 ```
 
 Les dates de la Fête des Lumières bougent un peu d'une année à l'autre : pensez
